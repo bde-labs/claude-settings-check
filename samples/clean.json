@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "ask": ["Bash(git commit:*)"],
+    "deny": ["Read(.env)", "Edit(.env)", "mcp__*", "Bash(rm -rf /)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {"matcher": "Bash", "hooks": [{"type": "command", "command": "echo checking"}]},
+      {"matcher": "mcp__memory__.*", "hooks": [{"type": "command", "command": "echo memory"}]},
+      {"matcher": "^Edit$", "hooks": [{"type": "command", "command": "echo edit"}]}
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "echo done"}]}
+    ]
+  }
+}
