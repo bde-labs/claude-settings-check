@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {"matcher": "mcp__memory", "hooks": [{"type": "command", "command": "echo a"}]},
+      {"matcher": "mcp__memory__.*", "hooks": [{"type": "command", "command": "echo b"}]},
+      {"matcher": "Edit.*", "hooks": [{"type": "command", "command": "echo c"}]},
+      {"matcher": "Bash|mcp__files", "hooks": [{"type": "command", "command": "echo d"}]}
+    ],
+    "PostToolUse": [
+      {"matcher": "^Edit$", "hooks": [{"type": "command", "command": "echo e"}]}
+    ],
+    "Stop": [
+      {"matcher": "Bash", "hooks": [{"type": "command", "command": "echo f"}]},
+      {"matcher": "*", "hooks": [{"type": "command", "command": "echo g"}]}
+    ]
+  }
+}
