@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": ["mcp__*", "Glob(src/*)", "Read(file_path:/tmp/x)", "B*", "mcp__github__*", "Grep(*)"],
+    "ask": ["mcp__*"],
+    "deny": ["Grep(docs/**)", "Write(secrets/**)", "mcp__github(*)", "Bash(command:rm *)", "MultiEdit(a.txt)", "mcp__*"]
+  }
+}
