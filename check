@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+expect() {
+  want=$1
+  shift
+  python3 -B -m claude_settings_check "$@" >/dev/null 2>&1
+  code=$?
+  [ "$code" -eq "$want" ] || { echo "expected exit $want for: $*, got $code"; fail=1; }
+}
+expect 0 samples/clean.json
+expect 1 samples/dead-rules.json
+expect 1 samples/bash-rules.json
+expect 0 samples/paths.json
+expect 0 samples/scope-project.json
+expect 0 samples/scope-project.json --scope user
+expect 1 samples/hooks.json
+expect 2 samples/invalid.json
+expect 2 samples/missing.json
+expect 2 --bogus
+expect 2
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fail=1; fi
+exit $fail
