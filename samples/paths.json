@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": ["Edit(/Users/alice/x)", "Read(!/tmp/a)", "Edit(src/**)", "Read(//Users/alice/ok/**)", "Read(!notes/old.txt)"],
+    "deny": ["Read(!notes/**)", "Read(secrets/**)", "Edit(secrets/**)", "Read(~/.ssh/**)"]
+  }
+}
